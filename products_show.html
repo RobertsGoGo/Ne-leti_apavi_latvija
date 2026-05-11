@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{product['name']}} - Ne-lēti apavi Latvijā{% endblock %}
+{% block content %}
+
+<div class="products-show">
+    <img src="{{ url_for('static', filename='images/products/' + product['image']) }}" alt="{{ product['name'] }}">
+    <div>
+        <h2>{{ product['name'] }}</h2>
+        <p><strong>Ražotājs:</strong> {{ product['manufacturer'] }}</p>
+        <p><strong>Cena:</strong> {{ product['price'] }} €</p>
+        
+        <hr>
+        
+        <p><strong>Amortizācija:</strong> {{ product['amortisation_level'] }}</p>
+        <p><strong>Stabilitāte:</strong> {{ product['stability_level'] }}</p>
+        <p><strong>Segums:</strong> {{ product['surface_name'] }}</p>
+
+        <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #333;">
+            <form action="{{ url_for('delete_product', product_id=product['id']) }}" method="POST" onsubmit="return confirm('Vai tiešām vēlies dzēst šo apavu modeli?');">
+                <button type="submit" class="cta-button" style="background-color: #ff4444; border: none; color: white;">
+                    Dzēst produktu
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
