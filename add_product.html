@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Pievienot produktu{% endblock %}
+
+{% block content %}
+<div class="about-page"> <h1>Pievienot jaunu produktu</h1>
+    
+    <form action="/produkti/pievienot" method="POST" style="max-width: 400px; margin: 0 auto; text-align: left;">
+        <div style="margin-bottom: 15px;">
+            <label>Produkta nosaukums:</label><br>
+            <input type="text" name="name" required style="width: 100%; padding: 8px; background: #222; color: white; border: 1px solid var(--accent);">
+        </div>
+        
+        <div style="margin-bottom: 15px;">
+            <label>Cena (€):</label><br>
+            <input type="number" step="0.01" name="price" required style="width: 100%; padding: 8px; background: #222; color: white; border: 1px solid var(--accent);">
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label>Attēla faila nosaukums (piem. hoka.png):</label><br>
+            <input type="text" name="image" required style="width: 100%; padding: 8px; background: #222; color: white; border: 1px solid var(--accent);">
+        </div>
+
+        <button type="submit" class="cta-button" style="width: 100%; border: none; cursor: pointer;">Saglabāt produktu</button>
+    </form>
+</div>
+{% endblock %}
