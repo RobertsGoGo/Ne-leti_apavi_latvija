@@ -103,6 +103,34 @@ def add_product():
 
     return render_template("add_product.html")
 
+@app.route("/produkti/dzest/<int:product_id>", methods=["POST"])
+def delete_product(product_id):
+    conn = get_db_connection()
+    conn.execute("DELETE FROM products WHERE id = ?", (product_id,))
+    conn.commit()
+    conn.close()
+    
+    return redirect(url_for("products_index"))
+
+@app.route("/produkti/labot/<int:product_id>", methods=["GET", "POST"])
+def edit_product(product_id):
+    conn = get_db_connection()
+    
+    if request.method == "POST":
+        name = request.form["name"]
+        price = request.form["price"]
+        image = request.form["image"]
+
+        conn.execute("UPDATE products SET name = ?, price = ?, image = ? WHERE id = ?",
+                     (name, price, image, product_id))
+        conn.commit()
+        conn.close()
+        return redirect(url_for("products_show", product_id=product_id))
+
+    product = conn.execute("SELECT * FROM products WHERE id = ?", (product_id,)).fetchone()
+    conn.close()
+    return render_template("edit_product.html", product=product)
+
 @app.errorhandler(404)
 def page_not_found(e):
     return render_template("404.html")
