@@ -1,0 +1,316 @@
+/* NE-LĒTI APAVI LATVIJĀ 
+   Pilns stila fails 
+*/
+
+:root {
+    --accent: #ccff00;       /* Neona dzeltenzaļš */
+    --accent-dark: #b3e600;  /* Tumšāks neons hover efektam */
+    --bg-dark: #0a0a0a;      /* Galvenais fons */
+    --bg-card: #141414;      /* Kartīšu fons */
+    --text-white: #ffffff;
+    --text-gray: #a0a0a0;
+    --transition: 0.3s ease;
+}
+
+/* Pamata iestatījumi */
+body {
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-white);
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+/* Atlaižu josla augšā */
+.promo-bar {
+    background-color: var(--accent);
+    color: #000;
+    text-align: center;
+    padding: 12px 20px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-decoration: none;
+    display: block;
+    font-size: 0.9rem;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    transition: var(--transition);
+}
+
+.promo-bar:hover {
+    background-color: var(--accent-dark);
+    letter-spacing: 3px;
+}
+
+/* Galvene / Navigācija */
+header {
+    background-color: rgba(0, 0, 0, 0.9);
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #222;
+}
+
+.logo {
+    height: 100px;
+    width: auto;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.logo:hover {
+    transform: scale(1.05);
+}
+
+nav a {
+    color: var(--text-white);
+    margin-left: 25px;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    font-weight: 700;
+    transition: var(--transition);
+}
+
+nav a:hover {
+    color: var(--accent);
+}
+
+/* Sākumlapas Hero sekcija */
+.hero {
+    height: 85vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                url('/static/images/kristian-egelund-wmdcUQ0CJ4c-unsplash.jpg');
+    background-size: cover;
+    background-position: center;
+    padding: 0 20px;
+}
+
+.hero h1 {
+    font-size: clamp(3rem, 10vw, 6.5rem);
+    margin: 10px 0;
+    line-height: 0.9;
+    text-transform: uppercase;
+    font-weight: 900;
+    font-style: italic;
+}
+
+.hero h1 span {
+    color: var(--accent);
+    display: block;
+    -webkit-text-stroke: 1.5px var(--accent);
+    -webkit-text-fill-color: transparent;
+}
+
+/* Sportiskā poga */
+.cta-button {
+    margin-top: 40px;
+    padding: 20px 50px;
+    background-color: var(--accent);
+    color: #000;
+    text-decoration: none;
+    font-weight: 900;
+    text-transform: uppercase;
+    font-size: 1.1rem;
+    clip-path: polygon(10% 0, 100% 0, 90% 100%, 0% 100%);
+    transition: var(--transition);
+    display: inline-block;
+}
+
+.cta-button:hover {
+    transform: scale(1.05) skewX(-5deg);
+    background-color: var(--text-white);
+}
+
+/* Produktu saraksta stils (products.html) */
+.products-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+    padding: 40px 5%;
+}
+
+.products-item {
+    background-color: var(--bg-card);
+    border: 1px solid #222;
+    padding: 20px;
+    text-decoration: none;
+    color: var(--text-white);
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+}
+
+.products-item:hover {
+    border-color: var(--accent);
+    transform: translateY(-5px);
+}
+
+.products-item img {
+    width: 100%;
+    height: 250px;
+    object-fit: contain;
+    margin-bottom: 15px;
+    filter: grayscale(20%);
+    transition: var(--transition);
+}
+
+.products-item:hover img {
+    filter: grayscale(0%);
+}
+
+.product-name {
+    font-weight: 700;
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+}
+
+.product-price {
+    color: var(--accent);
+    font-weight: 900;
+    font-size: 1.3rem;
+}
+
+/* Viena produkta lapa (products_show.html) */
+.products-show {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    padding: 60px 10%;
+    align-items: center;
+}
+
+.products-show img {
+    width: 100%;
+    border-radius: 4px;
+    background-color: #111;
+}
+
+.products-show h2 {
+    font-size: 3rem;
+    text-transform: uppercase;
+    margin-top: 0;
+    font-style: italic;
+}
+
+.products-show p {
+    font-size: 1.1rem;
+    margin: 10px 0;
+}
+
+.products-show strong {
+    color: var(--accent);
+    text-transform: uppercase;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid #333;
+    margin: 30px 0;
+}
+
+/* Kājene */
+footer {
+    padding: 60px 20px;
+    text-align: center;
+    background-color: #000;
+    border-top: 1px solid #222;
+    margin-top: 50px;
+}
+
+footer p {
+    color: var(--text-gray);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Bloga stils */
+.blog-container {
+    max-width: 800px;
+    margin: 60px auto;
+    padding: 0 20px;
+    line-height: 1.8;
+}
+
+.blog-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.category-tag {
+    color: var(--accent);
+    text-transform: uppercase;
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.blog-header h1 {
+    font-size: 3rem;
+    text-transform: uppercase;
+    font-style: italic;
+    line-height: 1.1;
+}
+
+.blog-meta {
+    color: var(--text-gray);
+    font-size: 0.9rem;
+    margin-top: 15px;
+}
+
+.lead-text {
+    font-size: 1.3rem;
+    color: var(--text-white);
+    border-left: 4px solid var(--accent);
+    padding-left: 20px;
+    margin-bottom: 40px;
+}
+
+.blog-section h2 {
+    color: var(--accent);
+    margin-top: 40px;
+    text-transform: uppercase;
+}
+
+.highlight-box {
+    background: #1a1a1a;
+    border: 1px solid var(--accent);
+    padding: 25px;
+    margin: 30px 0;
+    font-style: italic;
+}
+
+.about-page {
+    padding: 40px;      /* Atstarpe no visām pusēm */
+    margin: 0 auto;     /* Centrā */
+    max-width: 800px;   /* Lai teksts neizskatās pēc garas "desas" */
+    line-height: 1.8;   /* Lai teksts būtu vieglāk lasāms */
+}
+
+/* Mobilā versija */
+@media (max-width: 768px) {
+    .products-show {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    nav a {
+        margin: 0 10px;
+    }
+}

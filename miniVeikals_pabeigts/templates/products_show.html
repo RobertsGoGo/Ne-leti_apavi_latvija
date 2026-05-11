@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}{{product['name']}} - Ne-lēti apavi Latvijā{% endblock %}
+{% block content %}
+
+<div class="products-show">
+    <img src="{{ url_for('static', filename='images/products/' + product['image']) }}" alt="{{ product['name'] }}">
+    <div>
+        <h2>{{ product['name'] }}</h2>
+        <p><strong>Ražotājs:</strong> {{ product['manufacturer'] }}</p>
+        <p><strong>Cena:</strong> {{ product['price'] }} €</p>
+        
+        <hr>
+        
+        <p><strong>Amortizācija:</strong> {{ product['amortisation_level'] }}</p>
+        <p><strong>Stabilitāte:</strong> {{ product['stability_level'] }}</p>
+        <p><strong>Segums:</strong> {{ product['surface_name'] }}</p>
+    </div>
+</div>
+
+{% endblock %}
